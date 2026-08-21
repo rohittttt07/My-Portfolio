@@ -1,0 +1,796 @@
+/* =================================
+   PROJECTS SECTION
+================================= */
+
+.projects-section {
+  position: relative;
+
+  background: var(--bg-primary);
+
+  overflow: hidden;
+}
+
+.projects-header {
+  max-width: 760px;
+}
+
+/* =================================
+   PROJECT LIST
+================================= */
+
+.projects-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 30px;
+}
+
+/* =================================
+   PROJECT CARD
+================================= */
+
+.project-card {
+  display: grid;
+
+  grid-template-columns: 1.15fr 0.85fr;
+
+  min-height: 430px;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(108, 99, 255, 0.3);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.12);
+}
+
+/* =================================
+   PROJECT IMAGE
+================================= */
+
+.project-image-wrapper {
+  position: relative;
+
+  min-height: 430px;
+
+  overflow: hidden;
+
+  background: #080b12;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: top;
+
+  transition:
+    transform 0.6s ease,
+    filter 0.6s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.025);
+
+  filter: brightness(0.72);
+}
+
+/* =================================
+   IMAGE OVERLAY
+================================= */
+
+.project-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(8, 11, 18, 0.4);
+
+  opacity: 0;
+
+  transition: 0.35s ease;
+}
+
+.project-card:hover .project-image-overlay {
+  opacity: 1;
+}
+
+.project-gallery-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 12px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(10px);
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.project-gallery-button:hover {
+  background: var(--accent);
+
+  border-color: var(--accent);
+
+  transform: translateY(-2px);
+}
+
+/* =================================
+   PROJECT NUMBER
+================================= */
+
+.project-number {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  padding: 7px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  border-radius: 7px;
+
+  background: rgba(8, 11, 18, 0.75);
+
+  backdrop-filter: blur(10px);
+
+  color: white;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+/* =================================
+   CONTENT
+================================= */
+
+.project-content {
+  padding: 38px 35px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.project-category {
+  margin-bottom: 12px;
+
+  color: var(--accent-light);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.project-content h3 {
+  margin-bottom: 15px;
+
+  color: var(--text-primary);
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 27px;
+
+  line-height: 1.25;
+}
+
+.project-description {
+  margin-bottom: 20px;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+/* =================================
+   FEATURES
+================================= */
+
+.project-features {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+
+  margin-bottom: 22px;
+}
+
+.project-feature {
+  color: var(--text-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.project-feature::first-letter {
+  color: var(--accent-light);
+}
+
+/* =================================
+   TECHNOLOGIES
+================================= */
+
+.project-technologies {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  padding-top: 18px;
+
+  margin-bottom: 22px;
+
+  border-top: 1px solid var(--border);
+}
+
+.project-tech {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 9px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: var(--text-secondary);
+
+  font-size: 10px;
+}
+
+.project-tech-icon {
+  display: flex;
+
+  color: var(--accent-light);
+
+  font-size: 12px;
+}
+
+/* =================================
+   ACTIONS
+================================= */
+
+.project-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.project-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 10px 13px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.project-button-outline {
+  border: 1px solid var(--border);
+
+  background: transparent;
+
+  color: var(--text-secondary);
+}
+
+.project-button-outline:hover {
+  color: white;
+
+  border-color: var(--accent);
+
+  background: rgba(108, 99, 255, 0.08);
+}
+
+.project-button-primary {
+  background: var(--accent);
+
+  color: white;
+}
+
+.project-button-primary:hover {
+  background: var(--accent-light);
+
+  transform: translateY(-2px);
+}
+
+.project-button-gallery {
+  border: 1px solid rgba(108, 99, 255, 0.25);
+
+  background: rgba(108, 99, 255, 0.08);
+
+  color: var(--accent-light);
+}
+
+.project-button-gallery:hover {
+  background: var(--accent);
+
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+/* =================================
+   MODAL
+================================= */
+
+.project-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 3000;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(3, 5, 9, 0.88);
+
+  backdrop-filter: blur(14px);
+}
+
+.project-modal-content {
+  width: min(1100px, 100%);
+
+  max-height: 92vh;
+
+  overflow-y: auto;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+/* =================================
+   MODAL HEADER
+================================= */
+
+.project-modal-header {
+  padding: 20px 24px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.project-modal-header span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--accent-light);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+.project-modal-header h3 {
+  color: var(--text-primary);
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 19px;
+}
+
+.project-modal-close {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  font-size: 19px;
+
+  transition: 0.3s ease;
+}
+
+.project-modal-close:hover {
+  background: var(--accent);
+
+  border-color: var(--accent);
+
+  color: white;
+}
+
+/* =================================
+   MODAL IMAGE
+================================= */
+
+.project-modal-image-wrapper {
+  position: relative;
+
+  height: min(58vh, 600px);
+
+  background: #06080d;
+}
+
+.project-modal-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* =================================
+   MODAL ARROWS
+================================= */
+
+.project-modal-arrow {
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 50%;
+
+  background: rgba(8, 11, 18, 0.8);
+
+  backdrop-filter: blur(10px);
+
+  color: white;
+
+  font-size: 20px;
+
+  transition: 0.3s ease;
+}
+
+.project-modal-arrow:hover {
+  background: var(--accent);
+
+  border-color: var(--accent);
+}
+
+.project-modal-prev {
+  left: 18px;
+}
+
+.project-modal-next {
+  right: 18px;
+}
+
+/* =================================
+   CAPTION
+================================= */
+
+.project-modal-caption {
+  padding: 13px 20px;
+
+  border-top: 1px solid var(--border);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.project-modal-caption > div {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.project-modal-caption strong {
+  color: var(--text-primary);
+
+  font-size: 12px;
+}
+
+.project-modal-caption span {
+  color: var(--text-muted);
+
+  font-size: 10px;
+}
+
+/* =================================
+   THUMBNAILS
+================================= */
+
+.project-thumbnails {
+  display: flex;
+
+  gap: 10px;
+
+  padding: 15px 20px 20px;
+
+  overflow-x: auto;
+}
+
+.project-thumbnail {
+  position: relative;
+
+  width: 120px;
+
+  flex: 0 0 120px;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  opacity: 0.6;
+
+  transition: 0.3s ease;
+}
+
+.project-thumbnail img {
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+}
+
+.project-thumbnail span {
+  display: block;
+
+  padding: 7px 5px;
+
+  color: var(--text-secondary);
+
+  font-size: 9px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.project-thumbnail:hover,
+.project-thumbnail.active {
+  opacity: 1;
+
+  border-color: var(--accent);
+}
+
+.project-thumbnail.active {
+  box-shadow:
+    0 0 0 1px var(--accent);
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image-wrapper {
+    min-height: 350px;
+
+    height: 350px;
+  }
+
+  .project-content {
+    padding: 30px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding-top: 75px;
+
+    padding-bottom: 75px;
+  }
+
+  .project-image-wrapper {
+    min-height: 230px;
+
+    height: 230px;
+  }
+
+  .project-content {
+    padding: 24px 20px;
+  }
+
+  .project-content h3 {
+    font-size: 22px;
+  }
+
+  .project-description {
+    font-size: 12px;
+  }
+
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+
+  .project-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-button-gallery {
+    grid-column: span 2;
+  }
+
+  .project-modal {
+    padding: 10px;
+  }
+
+  .project-modal-content {
+    max-height: 95vh;
+
+    border-radius: 12px;
+  }
+
+  .project-modal-header {
+    padding: 15px;
+  }
+
+  .project-modal-header h3 {
+    font-size: 15px;
+  }
+
+  .project-modal-image-wrapper {
+    height: 40vh;
+  }
+
+  .project-modal-arrow {
+    width: 36px;
+    height: 36px;
+
+    font-size: 17px;
+  }
+
+  .project-modal-prev {
+    left: 10px;
+  }
+
+  .project-modal-next {
+    right: 10px;
+  }
+
+  .project-thumbnails {
+    padding: 12px;
+  }
+
+  .project-thumbnail {
+    width: 100px;
+
+    flex-basis: 100px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-image,
+  .project-image-overlay,
+  .project-gallery-button,
+  .project-button {
+    transition: none;
+  }
+}

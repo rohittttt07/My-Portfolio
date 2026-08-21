@@ -1,0 +1,435 @@
+/* =================================
+   ABOUT SECTION
+================================= */
+
+.about-section {
+  position: relative;
+
+  background: var(--bg-secondary);
+
+  border-top: 1px solid var(--border);
+
+  border-bottom: 1px solid var(--border);
+
+  overflow: hidden;
+}
+
+/* =================================
+   BACKGROUND EFFECT
+================================= */
+
+.about-section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  top: -180px;
+  right: -180px;
+
+  border-radius: 50%;
+
+  background: rgba(37, 99, 235, 0.05);
+
+  filter: blur(90px);
+
+  pointer-events: none;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.about-header {
+  max-width: 760px;
+
+  margin-bottom: 55px;
+}
+
+/* =================================
+   MAIN
+================================= */
+
+.about-main {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 70px;
+
+  align-items: start;
+}
+
+/* =================================
+   CONTENT
+================================= */
+
+.about-content {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+
+  line-height: 1.85;
+}
+
+.about-content > p {
+  margin-bottom: 20px;
+}
+
+.about-content strong {
+  color: var(--text-primary);
+
+  font-weight: 600;
+}
+
+/* =================================
+   QUALITIES
+================================= */
+
+.about-qualities {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 11px 18px;
+
+  margin-top: 30px;
+
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border);
+}
+
+.about-quality {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--text-secondary);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.about-quality svg {
+  flex-shrink: 0;
+
+  color: var(--accent);
+
+  font-size: 14px;
+}
+
+/* =================================
+   HIGHLIGHTS
+================================= */
+
+.about-highlights {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+}
+
+/* =================================
+   CARD
+================================= */
+
+.about-card {
+  position: relative;
+
+  min-height: 205px;
+
+  padding: 23px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 130px;
+  height: 130px;
+
+  top: -70px;
+  right: -70px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  opacity: 0;
+
+  filter: blur(45px);
+
+  transition: opacity 0.35s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--accent-border);
+
+  box-shadow:
+    0 15px 35px rgba(15, 23, 42, 0.07);
+}
+
+.about-card:hover::before {
+  opacity: 0.12;
+}
+
+/* =================================
+   CARD ICON
+================================= */
+
+.about-card-icon {
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: var(--accent-soft);
+
+  border: 1px solid var(--accent-border);
+
+  color: var(--accent);
+
+  font-size: 20px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.about-card:hover .about-card-icon {
+  background: var(--accent);
+
+  color: white;
+
+  transform: scale(1.05);
+}
+
+/* =================================
+   CARD CONTENT
+================================= */
+
+.about-card-content {
+  position: relative;
+}
+
+.about-card-content h3 {
+  margin-bottom: 8px;
+
+  color: var(--text-primary);
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 17px;
+
+  line-height: 1.3;
+}
+
+.about-card-content p {
+  color: var(--text-muted);
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+/* =================================
+   CAREER OBJECTIVE
+================================= */
+
+.about-career {
+  margin-top: 40px;
+
+  padding: 22px 24px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  border: 1px solid var(--accent-border);
+
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(37, 99, 235, 0.055),
+      rgba(255, 255, 255, 0.6)
+    );
+}
+
+.about-career-icon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: var(--accent-soft);
+
+  color: var(--accent);
+
+  font-size: 18px;
+}
+
+.about-career span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--accent);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.2px;
+}
+
+.about-career p {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 950px) {
+  .about-main {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .about-content {
+    max-width: 800px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding-top: 75px;
+
+    padding-bottom: 75px;
+  }
+
+  .about-main {
+    gap: 35px;
+  }
+
+  .about-qualities {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card {
+    min-height: auto;
+
+    padding: 20px;
+  }
+
+  .about-career {
+    padding: 19px;
+
+    gap: 12px;
+  }
+
+  .about-career p {
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   VERY SMALL MOBILE
+================================= */
+
+@media (max-width: 400px) {
+  .about-card {
+    padding: 18px;
+  }
+
+  .about-career {
+    align-items: flex-start;
+  }
+
+  .about-career-icon {
+    width: 36px;
+    height: 36px;
+
+    font-size: 16px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-card-icon {
+    transition: none;
+  }
+}
