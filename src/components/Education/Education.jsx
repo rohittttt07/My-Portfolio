@@ -5,6 +5,8 @@ import {
   FiAward,
 } from "react-icons/fi";
 
+import Reveal from "../Reveal/Reveal";
+
 import "./Education.css";
 
 function Education() {
@@ -49,124 +51,128 @@ function Education() {
 
         {/* Header */}
 
-        <div className="section-header education-header">
+        <Reveal direction="up">
+          <div className="section-header education-header">
 
-          <span className="section-label">
-            Education
-          </span>
-
-          <h2 className="section-title">
-            Building my foundation in{" "}
-            <span className="gradient-text">
-              computer science.
+            <span className="section-label">
+              Education
             </span>
-          </h2>
 
-          <p className="section-description">
-            My academic journey has helped me build a strong
-            foundation in computer science, programming, and
-            software development.
-          </p>
+            <h2 className="section-title">
+              Building my foundation in{" "}
+              <span className="gradient-text">
+                computer science.
+              </span>
+            </h2>
 
-        </div>
+            <p className="section-description">
+              My academic journey has helped me build a strong
+              foundation in computer science, programming, and
+              software development.
+            </p>
 
-        {/* Education Cards */}
+          </div>
+        </Reveal>
 
-        <div className="education-timeline">
+        {/* Education Timeline */}
 
-          <div className="education-line"></div>
+        <Reveal direction="up" stagger>
+          <div className="education-timeline">
 
-          {education.map((item) => (
-            <article
-              className={`education-card ${
-                item.current ? "education-current" : ""
-              }`}
-              key={item.number}
-            >
+            <div className="education-line"></div>
 
-              {/* Timeline Marker */}
+            {education.map((item) => (
+              <article
+                className={`education-card ${
+                  item.current ? "education-current" : ""
+                }`}
+                key={item.number}
+              >
 
-              <div className="education-marker">
+                {/* Timeline Marker */}
 
-                <span>
-                  {item.number}
-                </span>
+                <div className="education-marker">
 
-              </div>
-
-              {/* Card */}
-
-              <div className="education-card-inner">
-
-                {/* Top */}
-
-                <div className="education-top">
-
-                  <div className="education-icon">
-                    <FiBookOpen />
-                  </div>
-
-                  {item.current && (
-                    <span className="education-status">
-                      Currently Pursuing
-                    </span>
-                  )}
+                  <span>
+                    {item.number}
+                  </span>
 
                 </div>
 
-                {/* Content */}
+                {/* Card */}
 
-                <div className="education-content">
+                <div className="education-card-inner">
 
-                  <span className="education-type">
-                    {item.type}
-                  </span>
+                  {/* Top */}
 
-                  <h3>
-                    {item.degree}
-                  </h3>
+                  <div className="education-top">
 
-                  <div className="education-meta">
+                    <div className="education-icon">
+                      <FiBookOpen />
+                    </div>
 
-                    <span>
-                      <FiMapPin />
-                      {item.institution}
-                    </span>
-
-                    <span>
-                      <FiCalendar />
-                      {item.duration}
-                    </span>
-
-                  </div>
-
-                  <p>
-                    {item.description}
-                  </p>
-
-                  {/* Highlights */}
-
-                  <div className="education-highlights">
-
-                    {item.highlights.map(
-                      (highlight, index) => (
-                        <span key={index}>
-                          <FiAward />
-                          {highlight}
-                        </span>
-                      )
+                    {item.current && (
+                      <span className="education-status">
+                        Currently Pursuing
+                      </span>
                     )}
 
                   </div>
 
+                  {/* Content */}
+
+                  <div className="education-content">
+
+                    <span className="education-type">
+                      {item.type}
+                    </span>
+
+                    <h3>
+                      {item.degree}
+                    </h3>
+
+                    <div className="education-meta">
+
+                      <span>
+                        <FiMapPin />
+                        {item.institution}
+                      </span>
+
+                      <span>
+                        <FiCalendar />
+                        {item.duration}
+                      </span>
+
+                    </div>
+
+                    <p>
+                      {item.description}
+                    </p>
+
+                    {/* Highlights */}
+
+                    <div className="education-highlights">
+
+                      {item.highlights.map(
+                        (highlight, index) => (
+                          <span key={index}>
+                            <FiAward />
+                            {highlight}
+                          </span>
+                        )
+                      )}
+
+                    </div>
+
+                  </div>
+
                 </div>
 
-              </div>
+              </article>
+            ))}
 
-            </article>
-          ))}
-
-        </div>
+          </div>
+        </Reveal>
 
       </div>
     </section>

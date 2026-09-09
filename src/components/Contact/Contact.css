@@ -12,7 +12,6 @@
   overflow: hidden;
 }
 
-
 /* =================================
    BACKGROUND EFFECT
 ================================= */
@@ -39,7 +38,6 @@
   pointer-events: none;
 }
 
-
 /* =================================
    HEADER
 ================================= */
@@ -49,7 +47,6 @@
 
   margin-bottom: 60px;
 }
-
 
 /* =================================
    MAIN GRID
@@ -66,7 +63,6 @@
 
   align-items: start;
 }
-
 
 /* =================================
    CONTACT INFORMATION
@@ -88,7 +84,6 @@
   color: var(--accent);
 
   font-size: 10px;
-
   font-weight: 700;
 
   letter-spacing: 1.5px;
@@ -117,7 +112,6 @@
 
   line-height: 1.8;
 }
-
 
 /* =================================
    CONTACT ITEMS
@@ -151,11 +145,10 @@
 .contact-info-item:hover {
   transform: translateX(4px);
 
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: var(--accent-border);
 
-  background: #f8fafc;
+  background: var(--surface-hover);
 }
-
 
 /* =================================
    ICON
@@ -174,15 +167,18 @@
 
   border-radius: 10px;
 
-  background: rgba(37, 99, 235, 0.08);
+  background: var(--accent-soft);
 
-  border: 1px solid rgba(37, 99, 235, 0.12);
+  border: 1px solid var(--accent-border);
 
   color: var(--accent);
 
   font-size: 18px;
 
-  transition: 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .contact-info-item:hover .contact-info-icon {
@@ -192,7 +188,6 @@
 
   transform: scale(1.05);
 }
-
 
 /* =================================
    ITEM TEXT
@@ -230,7 +225,6 @@
   word-break: break-word;
 }
 
-
 /* =================================
    SOCIAL LINKS
 ================================= */
@@ -264,7 +258,11 @@
 
   font-weight: 600;
 
-  transition: 0.3s ease;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 .contact-socials a svg {
@@ -276,13 +274,12 @@
 .contact-socials a:hover {
   color: var(--accent);
 
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: var(--accent-border);
 
-  background: #f8fafc;
+  background: var(--surface-hover);
 
   transform: translateY(-2px);
 }
-
 
 /* =================================
    FORM WRAPPER
@@ -300,7 +297,6 @@
   box-shadow:
     0 15px 40px rgba(15, 23, 42, 0.05);
 }
-
 
 /* =================================
    FORM HEADER
@@ -336,7 +332,6 @@
   line-height: 1.7;
 }
 
-
 /* =================================
    FORM
 ================================= */
@@ -348,7 +343,6 @@
 
   gap: 18px;
 }
-
 
 /* =================================
    FORM GROUP
@@ -370,7 +364,6 @@
   font-weight: 600;
 }
 
-
 /* =================================
    INPUTS
 ================================= */
@@ -387,7 +380,7 @@
 
   outline: none;
 
-  background: #ffffff;
+  background: var(--surface);
 
   color: var(--text-primary);
 
@@ -395,7 +388,8 @@
 
   transition:
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .form-group input {
@@ -412,7 +406,9 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #9ca3af;
+  color: var(--text-muted);
+
+  opacity: 0.8;
 }
 
 .form-group input:focus,
@@ -422,7 +418,6 @@
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, 0.08);
 }
-
 
 /* =================================
    STATUS
@@ -467,7 +462,6 @@
 
   color: #dc2626;
 }
-
 
 /* =================================
    SUBMIT BUTTON
@@ -517,7 +511,6 @@
   opacity: 0.7;
 }
 
-
 /* =================================
    BUTTON SPINNER
 ================================= */
@@ -541,13 +534,11 @@
   }
 }
 
-
 /* =================================
    TABLET
 ================================= */
 
 @media (max-width: 900px) {
-
   .contact-grid {
     grid-template-columns: 1fr;
 
@@ -561,16 +552,13 @@
   .contact-info-header p {
     max-width: 600px;
   }
-
 }
-
 
 /* =================================
    MOBILE
 ================================= */
 
 @media (max-width: 600px) {
-
   .contact-section {
     padding-top: 75px;
 
@@ -613,16 +601,13 @@
   .contact-form-header > span {
     font-size: 18px;
   }
-
 }
-
 
 /* =================================
    SMALL MOBILE
 ================================= */
 
 @media (max-width: 400px) {
-
   .contact-info-item {
     align-items: flex-start;
   }
@@ -644,5 +629,23 @@
   .contact-submit {
     width: 100%;
   }
+}
 
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-info-item,
+  .contact-info-icon,
+  .contact-socials a,
+  .form-group input,
+  .form-group textarea,
+  .contact-submit {
+    transition: none;
+  }
+
+  .button-spinner {
+    animation: none;
+  }
 }

@@ -5,7 +5,7 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 
-// import Reveal from "../Reveal/Reveal";
+import Reveal from "../Reveal/Reveal";
 
 import "./Experience.css";
 
@@ -67,7 +67,12 @@ function Experience() {
         "Worked with application components and user interactions",
         "Learned mobile development workflows and debugging",
       ],
-      technologies: ["Android", "Java", "Mobile Development", "UI Development"],
+      technologies: [
+        "Android",
+        "Java",
+        "Mobile Development",
+        "UI Development",
+      ],
     },
   ];
 
@@ -77,174 +82,168 @@ function Experience() {
 
         {/* Header */}
 
-        {/* <Reveal direction="up"> */}
-        <div className="section-header experience-header">
+        <Reveal direction="up">
+          <div className="section-header experience-header">
 
-          <span className="section-label">
-            Experience
-          </span>
-
-          <h2 className="section-title">
-            Practical experience that{" "}
-            <span className="gradient-text">
-              builds confidence.
+            <span className="section-label">
+              Experience
             </span>
-          </h2>
 
-          <p className="section-description">
-            My internship experiences have helped me gain
-            practical exposure to software development,
-            automation, cloud technologies, and application
-            development.
-          </p>
+            <h2 className="section-title">
+              Practical experience that{" "}
+              <span className="gradient-text">
+                builds confidence.
+              </span>
+            </h2>
 
-        </div>
-        {/* </Reveal> */}
+            <p className="section-description">
+              My internship experiences have helped me gain
+              practical exposure to software development,
+              automation, cloud technologies, and application
+              development.
+            </p>
+
+          </div>
+        </Reveal>
 
         {/* Experience Timeline */}
 
-        <div className="experience-timeline">
+        <Reveal direction="up" stagger>
+          <div className="experience-timeline">
 
-          {experiences.map((experience, index) => (
-            // <Reveal
-            //   key={experience.title}
-            //   direction={index % 2 === 0 ? "left" : "right"}
-            //   delay={index * 120}
-            // >
+            {experiences.map((experience, index) => (
+              <article
+                className="experience-card"
+                key={experience.title}
+              >
 
-            <article
-              className="experience-card"
-              key={experience.title}
-            >
+                {/* Timeline */}
 
-              {/* Timeline */}
+                <div className="experience-marker">
 
-              <div className="experience-marker">
-
-                <div className="experience-marker-icon">
-                  <FiBriefcase />
-                </div>
-
-                {index < experiences.length - 1 && (
-                  <span className="experience-line"></span>
-                )}
-
-              </div>
-
-              {/* Main Content */}
-
-              <div className="experience-content">
-
-                {/* Top */}
-
-                <div className="experience-top">
-
-                  <div>
-
-                    <span className="experience-type">
-                      {experience.type}
-                    </span>
-
-                    <h3>
-                      {experience.title}
-                    </h3>
-
-                    <h4>
-                      {experience.company}
-                    </h4>
-
+                  <div className="experience-marker-icon">
+                    <FiBriefcase />
                   </div>
 
-                  <div className="experience-index">
-                    0{index + 1}
-                  </div>
-
-                </div>
-
-                {/* Meta */}
-
-                <div className="experience-meta">
-
-                  <span>
-                    <FiCalendar />
-                    {experience.duration}
-                  </span>
-
-                  <span>
-                    <FiMapPin />
-                    {experience.location}
-                  </span>
-
-                </div>
-
-                {/* Description */}
-
-                <p className="experience-description">
-                  {experience.description}
-                </p>
-
-                {/* Responsibilities */}
-
-                <div className="experience-details">
-
-                  <h5>
-                    Key Responsibilities
-                  </h5>
-
-                  <ul>
-
-                    {experience.responsibilities.map(
-                      (responsibility, responsibilityIndex) => (
-                        <li
-                          key={`${experience.title}-responsibility-${responsibilityIndex}`}
-                        >
-                          <span></span>
-                          {responsibility}
-                        </li>
-                      )
-                    )}
-
-                  </ul>
-
-                </div>
-
-                {/* Technologies */}
-
-                <div className="experience-technologies">
-
-                  {experience.technologies.map(
-                    (technology) => (
-                      <span
-                        key={`${experience.title}-${technology}`}
-                        className="experience-tech"
-                      >
-                        {technology}
-                      </span>
-                    )
+                  {index < experiences.length - 1 && (
+                    <span className="experience-line"></span>
                   )}
 
                 </div>
 
-                {/* Footer */}
+                {/* Main Content */}
 
-                <div className="experience-footer">
+                <div className="experience-content">
 
-                  <span>
-                    Professional Experience
-                  </span>
+                  {/* Top */}
 
-                  <FiArrowUpRight />
+                  <div className="experience-top">
+
+                    <div>
+
+                      <span className="experience-type">
+                        {experience.type}
+                      </span>
+
+                      <h3>
+                        {experience.title}
+                      </h3>
+
+                      <h4>
+                        {experience.company}
+                      </h4>
+
+                    </div>
+
+                    <div className="experience-index">
+                      0{index + 1}
+                    </div>
+
+                  </div>
+
+                  {/* Meta */}
+
+                  <div className="experience-meta">
+
+                    <span>
+                      <FiCalendar />
+                      {experience.duration}
+                    </span>
+
+                    <span>
+                      <FiMapPin />
+                      {experience.location}
+                    </span>
+
+                  </div>
+
+                  {/* Description */}
+
+                  <p className="experience-description">
+                    {experience.description}
+                  </p>
+
+                  {/* Responsibilities */}
+
+                  <div className="experience-details">
+
+                    <h5>
+                      Key Responsibilities
+                    </h5>
+
+                    <ul>
+
+                      {experience.responsibilities.map(
+                        (responsibility, responsibilityIndex) => (
+                          <li
+                            key={`${experience.title}-responsibility-${responsibilityIndex}`}
+                          >
+                            <span></span>
+                            {responsibility}
+                          </li>
+                        )
+                      )}
+
+                    </ul>
+
+                  </div>
+
+                  {/* Technologies */}
+
+                  <div className="experience-technologies">
+
+                    {experience.technologies.map(
+                      (technology) => (
+                        <span
+                          key={`${experience.title}-${technology}`}
+                          className="experience-tech"
+                        >
+                          {technology}
+                        </span>
+                      )
+                    )}
+
+                  </div>
+
+                  {/* Footer */}
+
+                  <div className="experience-footer">
+
+                    <span>
+                      Professional Experience
+                    </span>
+
+                    <FiArrowUpRight />
+
+                  </div>
 
                 </div>
 
-              </div>
+              </article>
+            ))}
 
-            </article>
-
-            
-          ))}
-
-        </div>
+          </div>
+        </Reveal>
 
       </div>
     </section>

@@ -18,6 +18,8 @@ import {
   SiJavascript,
 } from "react-icons/si";
 
+import Reveal from "../Reveal/Reveal";
+
 import "./Projects.css";
 
 function Projects() {
@@ -103,7 +105,7 @@ function Projects() {
 
       github: "#",
 
-    //   demo: "#",
+      //   demo: "#",
     },
 
     {
@@ -176,7 +178,7 @@ function Projects() {
 
       github: "#",
 
-    //   demo: "#",
+      //   demo: "#",
     },
   ];
 
@@ -215,178 +217,186 @@ function Projects() {
       <section className="projects-section" id="projects">
         <div className="container">
 
-          {/* HEADER */}
+          {/* =================================
+              HEADER
+          ================================= */}
 
-          <div className="section-header projects-header">
+          <Reveal direction="up">
+            <div className="section-header projects-header">
 
-            <span className="section-label">
-              Featured Projects
-            </span>
-
-            <h2 className="section-title">
-              Projects that{" "}
-              <span className="gradient-text">
-                solve real problems.
+              <span className="section-label">
+                Featured Projects
               </span>
-            </h2>
 
-            <p className="section-description">
-              A selection of applications I've built using
-              modern frontend, backend, database, and
-              automation technologies.
-            </p>
+              <h2 className="section-title">
+                Projects that{" "}
+                <span className="gradient-text">
+                  solve real problems.
+                </span>
+              </h2>
 
-          </div>
+              <p className="section-description">
+                A selection of applications I've built using
+                modern frontend, backend, database, and
+                automation technologies.
+              </p>
 
-          {/* PROJECTS */}
+            </div>
+          </Reveal>
 
-          <div className="projects-list">
+          {/* =================================
+              PROJECTS
+          ================================= */}
 
-            {projects.map((project) => (
+          <Reveal direction="up" stagger>
+            <div className="projects-list">
 
-              <article
-                className="project-card"
-                key={project.id}
-              >
+              {projects.map((project) => (
 
-                {/* IMAGE */}
+                <article
+                  className="project-card"
+                  key={project.id}
+                >
 
-                <div className="project-image-wrapper">
+                  {/* IMAGE */}
 
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="project-image"
-                  />
+                  <div className="project-image-wrapper">
 
-                  <div className="project-image-overlay">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="project-image"
+                    />
 
-                    <button
-                      className="project-gallery-button"
-                      onClick={() => openGallery(project)}
-                    >
-                      <FiMaximize2 />
+                    <div className="project-image-overlay">
 
-                      View Screenshots
-                    </button>
+                      <button
+                        className="project-gallery-button"
+                        onClick={() => openGallery(project)}
+                      >
+                        <FiMaximize2 />
 
-                  </div>
+                        View Screenshots
+                      </button>
 
-                  <span className="project-number">
-                    {project.number}
-                  </span>
+                    </div>
 
-                </div>
-
-                {/* CONTENT */}
-
-                <div className="project-content">
-
-                  <div className="project-category">
-                    {project.category}
-                  </div>
-
-                  <h3>
-                    {project.title}
-                  </h3>
-
-                  <p className="project-description">
-                    {project.description}
-                  </p>
-
-                  {/* FEATURES */}
-
-                  <div className="project-features">
-
-                    {project.features.map(
-                      (feature, index) => (
-
-                        <span
-                          key={index}
-                          className="project-feature"
-                        >
-                          ✓ {feature}
-                        </span>
-
-                      )
-                    )}
+                    <span className="project-number">
+                      {project.number}
+                    </span>
 
                   </div>
 
-                  {/* TECHNOLOGIES */}
+                  {/* CONTENT */}
 
-                  <div className="project-technologies">
+                  <div className="project-content">
 
-                    {project.technologies.map(
-                      (technology, index) => (
+                    <div className="project-category">
+                      {project.category}
+                    </div>
 
-                        <span
-                          className="project-tech"
-                          key={index}
-                        >
+                    <h3>
+                      {project.title}
+                    </h3>
 
-                          <span className="project-tech-icon">
-                            {typeof technology.icon === "string"
-                              ? technology.icon
-                              : technology.icon}
+                    <p className="project-description">
+                      {project.description}
+                    </p>
+
+                    {/* FEATURES */}
+
+                    <div className="project-features">
+
+                      {project.features.map(
+                        (feature, index) => (
+
+                          <span
+                            key={index}
+                            className="project-feature"
+                          >
+                            ✓ {feature}
                           </span>
 
-                          {technology.name}
+                        )
+                      )}
 
-                        </span>
+                    </div>
 
-                      )
-                    )}
+                    {/* TECHNOLOGIES */}
+
+                    <div className="project-technologies">
+
+                      {project.technologies.map(
+                        (technology, index) => (
+
+                          <span
+                            className="project-tech"
+                            key={index}
+                          >
+
+                            <span className="project-tech-icon">
+                              {typeof technology.icon === "string"
+                                ? technology.icon
+                                : technology.icon}
+                            </span>
+
+                            {technology.name}
+
+                          </span>
+
+                        )
+                      )}
+
+                    </div>
+
+                    {/* ACTIONS */}
+
+                    <div className="project-actions">
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-button project-button-outline"
+                      >
+                        <FiGithub />
+
+                        GitHub
+
+                      </a>
+
+                      {/* <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-button project-button-primary"
+                      >
+                        <FiExternalLink />
+
+                        Live Demo
+
+                      </a> */}
+
+                      <button
+                        className="project-button project-button-gallery"
+                        onClick={() => openGallery(project)}
+                      >
+                        <FiMaximize2 />
+
+                        Screenshots
+
+                      </button>
+
+                    </div>
 
                   </div>
 
-                  {/* ACTIONS */}
+                </article>
 
-                  <div className="project-actions">
+              ))}
 
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-button project-button-outline"
-                    >
-                      <FiGithub />
-
-                      GitHub
-
-                    </a>
-
-                    {/* <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-button project-button-primary"
-                    >
-                      <FiExternalLink />
-
-                      Live Demo
-
-                    </a> */}
-
-                    <button
-                      className="project-button project-button-gallery"
-                      onClick={() => openGallery(project)}
-                    >
-                      <FiMaximize2 />
-
-                      Screenshots
-
-                    </button>
-
-                  </div>
-
-                </div>
-
-              </article>
-
-            ))}
-
-          </div>
+            </div>
+          </Reveal>
 
         </div>
       </section>

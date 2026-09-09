@@ -1,39 +1,141 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
 :root {
+  color-scheme: light;
+
   /* ================================
-     JOB PORTFOLIO THEME
+     BACKGROUNDS
   ================================ */
 
   --bg-primary: #f8fafc;
   --bg-secondary: #eff6ff;
+  --bg-tertiary: #f1f5f9;
+
+  /* ================================
+     CARDS / SURFACES
+  ================================ */
+
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
   --bg-card: #ffffff;
+
+  /* ================================
+     TEXT
+  ================================ */
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
 
+  /* ================================
+     ACCENT
+  ================================ */
+
   --accent: #2563eb;
   --accent-light: #3b82f6;
   --accent-dark: #1d4ed8;
 
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-border: rgba(37, 99, 235, 0.25);
+
+  /* ================================
+     BORDER
+  ================================ */
+
   --border: #e2e8f0;
 
+  /* ================================
+     SHADOW
+  ================================ */
+
+  --shadow-color: rgba(15, 23, 42, 0.08);
+
+  /* ================================
+     LAYOUT
+  ================================ */
+
   --container-width: 1180px;
+
+  /* ================================
+     TYPOGRAPHY
+  ================================ */
 
   font-family: "Inter", sans-serif;
 
   color: var(--text-primary);
+
   background: var(--bg-primary);
 
   font-synthesis: none;
+
   text-rendering: optimizeLegibility;
 }
 
 
-/* =================================
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ================================
+     BACKGROUNDS
+  ================================ */
+
+  --bg-primary: #0b1120;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1e293b;
+
+  /* ================================
+     CARDS / SURFACES
+  ================================ */
+
+  --surface: #111827;
+  --surface-hover: #1e293b;
+  --bg-card: #111827;
+
+  /* ================================
+     TEXT
+  ================================ */
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* ================================
+     ACCENT
+  ================================ */
+
+  --accent: #60a5fa;
+  --accent-light: #93c5fd;
+  --accent-dark: #3b82f6;
+
+  --accent-soft: rgba(96, 165, 250, 0.10);
+  --accent-border: rgba(96, 165, 250, 0.30);
+
+  /* ================================
+     BORDER
+  ================================ */
+
+  --border: #263449;
+
+  /* ================================
+     SHADOW
+  ================================ */
+
+  --shadow-color: rgba(0, 0, 0, 0.28);
+}
+
+
+/* =========================================
    RESET
-================================= */
+========================================= */
 
 * {
   margin: 0;
@@ -42,33 +144,69 @@
 }
 
 
-/* =================================
-   HTML / BODY
-================================= */
+/* =========================================
+   HTML
+========================================= */
 
 html {
   scroll-behavior: smooth;
+
+  background: var(--bg-primary);
+
+  transition:
+    background-color 0.3s ease;
 }
+
+
+/* =========================================
+   BODY
+========================================= */
 
 body {
   min-width: 320px;
 
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
 
   color: var(--text-primary);
+
+  font-family: "Inter", sans-serif;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
+
+
+/* =========================================
+   ROOT
+========================================= */
+
+#root {
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+
+  transition:
+    background-color 0.3s ease;
+}
+
+
+/* =========================================
+   COMMON FONTS
+========================================= */
 
 body,
 button,
 input,
-textarea {
+textarea,
+select {
   font-family: "Inter", sans-serif;
 }
 
 
-/* =================================
+/* =========================================
    LINKS
-================================= */
+========================================= */
 
 a {
   color: inherit;
@@ -77,9 +215,9 @@ a {
 }
 
 
-/* =================================
+/* =========================================
    BUTTON
-================================= */
+========================================= */
 
 button {
   border: none;
@@ -88,9 +226,9 @@ button {
 }
 
 
-/* =================================
+/* =========================================
    IMAGES
-================================= */
+========================================= */
 
 img {
   max-width: 100%;
@@ -99,20 +237,24 @@ img {
 }
 
 
-/* =================================
+/* =========================================
    SECTIONS
-================================= */
+========================================= */
 
 section {
   width: 100%;
 
   padding: 100px 24px;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 
-/* =================================
+/* =========================================
    CONTAINER
-================================= */
+========================================= */
 
 .container {
   width: 100%;
@@ -123,9 +265,9 @@ section {
 }
 
 
-/* =================================
+/* =========================================
    SECTION HEADER
-================================= */
+========================================= */
 
 .section-header {
   max-width: 700px;
@@ -134,9 +276,9 @@ section {
 }
 
 
-/* =================================
+/* =========================================
    SECTION LABEL
-================================= */
+========================================= */
 
 .section-label {
   display: inline-block;
@@ -155,9 +297,9 @@ section {
 }
 
 
-/* =================================
+/* =========================================
    SECTION TITLE
-================================= */
+========================================= */
 
 .section-title {
   font-family: "Space Grotesk", sans-serif;
@@ -169,12 +311,15 @@ section {
   margin-bottom: 18px;
 
   color: var(--text-primary);
+
+  transition:
+    color 0.3s ease;
 }
 
 
-/* =================================
+/* =========================================
    SECTION DESCRIPTION
-================================= */
+========================================= */
 
 .section-description {
   color: var(--text-secondary);
@@ -182,19 +327,22 @@ section {
   font-size: 17px;
 
   line-height: 1.8;
+
+  transition:
+    color 0.3s ease;
 }
 
 
-/* =================================
+/* =========================================
    GRADIENT TEXT
-================================= */
+========================================= */
 
 .gradient-text {
   background:
     linear-gradient(
       90deg,
-      #1d4ed8,
-      #3b82f6
+      var(--accent-dark),
+      var(--accent-light)
     );
 
   background-clip: text;
@@ -207,27 +355,27 @@ section {
 }
 
 
-/* =================================
+/* =========================================
    SELECTION
-================================= */
+========================================= */
 
 ::selection {
   background: var(--accent);
 
-  color: white;
+  color: #ffffff;
 }
 
 
-/* =================================
+/* =========================================
    SCROLLBAR
-================================= */
+========================================= */
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -241,11 +389,32 @@ section {
 }
 
 
-/* =================================
+/* =========================================
+   THEME TRANSITIONS
+========================================= */
+
+.navbar,
+section,
+article,
+footer,
+header,
+.card,
+button,
+input,
+textarea {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* =========================================
    RESPONSIVE
-================================= */
+========================================= */
 
 @media (max-width: 768px) {
+
   section {
     padding: 75px 20px;
   }
@@ -256,5 +425,30 @@ section {
 
   .section-description {
     font-size: 15px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  #root,
+  .navbar,
+  section,
+  article,
+  footer,
+  header,
+  button,
+  input,
+  textarea {
+    transition: none;
   }
 }

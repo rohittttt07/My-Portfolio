@@ -12,6 +12,8 @@ import {
   FiLinkedin,
 } from "react-icons/fi";
 
+import Reveal from "../Reveal/Reveal";
+
 import "./Contact.css";
 
 function Contact() {
@@ -54,24 +56,29 @@ function Contact() {
             HEADER
         ========================================== */}
 
-        <div className="section-header contact-header">
-          <span className="section-label">
-            Get In Touch
-          </span>
+        <Reveal direction="up">
+          <div className="section-header contact-header">
 
-          <h2 className="section-title">
-            Let's connect and{" "}
-            <span className="gradient-text">
-              build something great.
+            <span className="section-label">
+              Get In Touch
             </span>
-          </h2>
 
-          <p className="section-description">
-            I'm currently open to software development opportunities,
-            internships, and collaborative projects. If you have an
-            opportunity that matches my profile, I'd be happy to connect.
-          </p>
-        </div>
+            <h2 className="section-title">
+              Let's connect and{" "}
+              <span className="gradient-text">
+                build something great.
+              </span>
+            </h2>
+
+            <p className="section-description">
+              I'm currently open to software development opportunities,
+              internships, and collaborative projects. If you have an
+              opportunity that matches my profile, I'd be happy to connect.
+            </p>
+
+          </div>
+        </Reveal>
+
 
         {/* ==========================================
             CONTACT GRID
@@ -83,250 +90,273 @@ function Contact() {
               LEFT SIDE
           ======================================== */}
 
-          <div className="contact-info">
+          <Reveal direction="left">
+            <div className="contact-info">
 
-            <div className="contact-info-header">
+              <div className="contact-info-header">
 
-              <span className="contact-mini-label">
-                Contact Information
-              </span>
+                <span className="contact-mini-label">
+                  Contact Information
+                </span>
 
-              <h3>
-                Let's talk.
-              </h3>
+                <h3>
+                  Let's talk.
+                </h3>
 
-              <p>
-                Whether you're a recruiter, hiring manager,
-                developer, or someone interested in working
-                together, feel free to reach out.
-              </p>
+                <p>
+                  Whether you're a recruiter, hiring manager,
+                  developer, or someone interested in working
+                  together, feel free to reach out.
+                </p>
 
-            </div>
-
-            {/* EMAIL */}
-
-            <a
-              href="mailto:rmj7184@gmail.com"
-              className="contact-info-item"
-            >
-              <div className="contact-info-icon">
-                <FiMail />
               </div>
 
-              <div>
-                <span>Email</span>
 
-                <strong>
-                  rmj7184@gmail.com
-                </strong>
-              </div>
-            </a>
-
-            {/* PHONE */}
-
-            <a
-              href="tel:+918411942625"
-              className="contact-info-item"
-            >
-              <div className="contact-info-icon">
-                <FiPhone />
-              </div>
-
-              <div>
-                <span>Phone</span>
-
-                <strong>
-                  +91 8411942625
-                </strong>
-              </div>
-            </a>
-
-            {/* LOCATION */}
-
-            <div className="contact-info-item">
-              <div className="contact-info-icon">
-                <FiMapPin />
-              </div>
-
-              <div>
-                <span>Location</span>
-
-                <strong>
-                  Pune, Maharashtra, India
-                </strong>
-              </div>
-            </div>
-
-            {/* SOCIAL LINKS */}
-
-            <div className="contact-socials">
+              {/* EMAIL */}
 
               <a
-                href="https://github.com/rohittttt07"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
+                href="mailto:rmj7184@gmail.com"
+                className="contact-info-item"
               >
-                <FiGithub />
-                <span>GitHub</span>
+                <div className="contact-info-icon">
+                  <FiMail />
+                </div>
+
+                <div>
+                  <span>Email</span>
+
+                  <strong>
+                    rmj7184@gmail.com
+                  </strong>
+                </div>
               </a>
+
+
+              {/* PHONE */}
 
               <a
-                href="https://www.linkedin.com/in/rohit-jagtap-a9b8452a5"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
+                href="tel:+918411942625"
+                className="contact-info-item"
               >
-                <FiLinkedin />
-                <span>LinkedIn</span>
+                <div className="contact-info-icon">
+                  <FiPhone />
+                </div>
+
+                <div>
+                  <span>Phone</span>
+
+                  <strong>
+                    +91 8411942625
+                  </strong>
+                </div>
               </a>
 
-            </div>
 
-          </div>
+              {/* LOCATION */}
+
+              <div className="contact-info-item">
+
+                <div className="contact-info-icon">
+                  <FiMapPin />
+                </div>
+
+                <div>
+                  <span>Location</span>
+
+                  <strong>
+                    Pune, Maharashtra, India
+                  </strong>
+                </div>
+
+              </div>
+
+
+              {/* SOCIAL LINKS */}
+
+              <div className="contact-socials">
+
+                <a
+                  href="https://github.com/rohittttt07"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                >
+                  <FiGithub />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/rohit-jagtap-a9b8452a5"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <FiLinkedin />
+                  <span>LinkedIn</span>
+                </a>
+
+              </div>
+
+            </div>
+          </Reveal>
+
 
           {/* ========================================
               FORM
           ======================================== */}
 
-          <div className="contact-form-wrapper">
+          <Reveal direction="right">
+            <div className="contact-form-wrapper">
 
-            <div className="contact-form-header">
-              <span>
-                Send a Message
-              </span>
+              <div className="contact-form-header">
 
-              <p>
-                Have an opportunity or question?
-                Send me a message and I'll get back to you.
-              </p>
-            </div>
+                <span>
+                  Send a Message
+                </span>
 
-            <form
-              ref={form}
-              onSubmit={sendEmail}
-              className="contact-form"
-            >
-
-              {/* NAME */}
-
-              <div className="form-group">
-
-                <label htmlFor="name">
-                  Your Name
-                </label>
-
-                <input
-                  id="name"
-                  type="text"
-                  name="name"
-                  placeholder="Enter your name"
-                  required
-                />
+                <p>
+                  Have an opportunity or question?
+                  Send me a message and I'll get back to you.
+                </p>
 
               </div>
 
-              {/* EMAIL */}
 
-              <div className="form-group">
-
-                <label htmlFor="email">
-                  Email Address
-                </label>
-
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="Enter your email"
-                  required
-                />
-
-              </div>
-
-              {/* SUBJECT */}
-
-              <div className="form-group">
-
-                <label htmlFor="subject">
-                  Subject
-                </label>
-
-                <input
-                  id="subject"
-                  type="text"
-                  name="subject"
-                  placeholder="Job opportunity, collaboration, etc."
-                  required
-                />
-
-              </div>
-
-              {/* MESSAGE */}
-
-              <div className="form-group">
-
-                <label htmlFor="message">
-                  Message
-                </label>
-
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="6"
-                  placeholder="Tell me about the opportunity or project..."
-                  required
-                ></textarea>
-
-              </div>
-
-              {/* STATUS */}
-
-              {status === "success" && (
-                <div className="form-status success">
-                  <FiCheckCircle />
-
-                  <span>
-                    Message sent successfully!
-                    I'll get back to you soon.
-                  </span>
-                </div>
-              )}
-
-              {status === "error" && (
-                <div className="form-status error">
-                  <FiAlertCircle />
-
-                  <span>
-                    Something went wrong.
-                    Please try again.
-                  </span>
-                </div>
-              )}
-
-              {/* SUBMIT */}
-
-              <button
-                type="submit"
-                className="contact-submit"
-                disabled={sending}
+              <form
+                ref={form}
+                onSubmit={sendEmail}
+                className="contact-form"
               >
-                {sending ? (
-                  <>
-                    <span className="button-spinner"></span>
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <FiSend />
-                    Send Message
-                  </>
+
+                {/* NAME */}
+
+                <div className="form-group">
+
+                  <label htmlFor="name">
+                    Your Name
+                  </label>
+
+                  <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                  />
+
+                </div>
+
+
+                {/* EMAIL */}
+
+                <div className="form-group">
+
+                  <label htmlFor="email">
+                    Email Address
+                  </label>
+
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                  />
+
+                </div>
+
+
+                {/* SUBJECT */}
+
+                <div className="form-group">
+
+                  <label htmlFor="subject">
+                    Subject
+                  </label>
+
+                  <input
+                    id="subject"
+                    type="text"
+                    name="subject"
+                    placeholder="Job opportunity, collaboration, etc."
+                    required
+                  />
+
+                </div>
+
+
+                {/* MESSAGE */}
+
+                <div className="form-group">
+
+                  <label htmlFor="message">
+                    Message
+                  </label>
+
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    placeholder="Tell me about the opportunity or project..."
+                    required
+                  ></textarea>
+
+                </div>
+
+
+                {/* STATUS */}
+
+                {status === "success" && (
+                  <div className="form-status success">
+
+                    <FiCheckCircle />
+
+                    <span>
+                      Message sent successfully!
+                      I'll get back to you soon.
+                    </span>
+
+                  </div>
                 )}
-              </button>
 
-            </form>
+                {status === "error" && (
+                  <div className="form-status error">
 
-          </div>
+                    <FiAlertCircle />
+
+                    <span>
+                      Something went wrong.
+                      Please try again.
+                    </span>
+
+                  </div>
+                )}
+
+
+                {/* SUBMIT */}
+
+                <button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={sending}
+                >
+                  {sending ? (
+                    <>
+                      <span className="button-spinner"></span>
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <FiSend />
+                      Send Message
+                    </>
+                  )}
+                </button>
+
+              </form>
+
+            </div>
+          </Reveal>
 
         </div>
 

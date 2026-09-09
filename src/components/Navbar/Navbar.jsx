@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   FiMenu,
@@ -6,6 +6,8 @@ import {
   FiGithub,
   FiLinkedin,
   FiDownload,
+  FiSun,
+  FiMoon,
 } from "react-icons/fi";
 
 import "./Navbar.css";
@@ -13,14 +15,43 @@ import "./Navbar.css";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme) {
+      return savedTheme === "dark";
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    if (darkMode) {
+      root.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.setAttribute("data-theme", "light");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
+
   const closeMenu = () => {
     setMenuOpen(false);
+  };
+
+  const toggleTheme = () => {
+    setDarkMode((previous) => !previous);
   };
 
   return (
     <header className="navbar">
       <div className="navbar-container">
-        {/* Logo */}
+
+        {/* =================================
+            LOGO
+        ================================= */}
 
         <a
           href="#home"
@@ -29,7 +60,6 @@ function Navbar() {
           aria-label="Rohit Jagtap Home"
         >
           <span className="navbar-logo-mark">
-            {/* RJ */}
             <img src="/logo.png" alt="RJ Logo" />
           </span>
 
@@ -39,9 +69,16 @@ function Navbar() {
           </div>
         </a>
 
-        {/* Navigation */}
 
-        <nav className={`navbar-links ${menuOpen ? "active" : ""}`}>
+        {/* =================================
+            NAVIGATION
+        ================================= */}
+
+        <nav
+          className={`navbar-links ${
+            menuOpen ? "active" : ""
+          }`}
+        >
           <a href="#home" onClick={closeMenu}>
             Home
           </a>
@@ -70,6 +107,7 @@ function Navbar() {
             Contact
           </a>
 
+
           {/* Mobile Resume */}
 
           <a
@@ -83,9 +121,11 @@ function Navbar() {
             View Resume
           </a>
 
+
           {/* Mobile Socials */}
 
           <div className="mobile-socials">
+
             <a
               href="https://github.com/rohittttt07"
               target="_blank"
@@ -103,12 +143,40 @@ function Navbar() {
             >
               <FiLinkedin />
             </a>
+
           </div>
         </nav>
 
-        {/* Desktop Actions */}
+
+        {/* =================================
+            DESKTOP ACTIONS
+        ================================= */}
 
         <div className="navbar-actions">
+
+          {/* Theme Toggle */}
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={
+              darkMode
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+            title={
+              darkMode
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+          >
+            {darkMode ? <FiSun /> : <FiMoon />}
+          </button>
+
+
+          {/* GitHub */}
+
           <a
             href="https://github.com/rohittttt07"
             target="_blank"
@@ -118,6 +186,9 @@ function Navbar() {
           >
             <FiGithub />
           </a>
+
+
+          {/* LinkedIn */}
 
           <a
             href="https://www.linkedin.com/in/rohit-jagtap-a9b8452a5"
@@ -129,6 +200,9 @@ function Navbar() {
             <FiLinkedin />
           </a>
 
+
+          {/* Resume */}
+
           <a
             href="/Rohit-Mahendra-Jagtap-Resume.pdf"
             target="_blank"
@@ -138,21 +212,57 @@ function Navbar() {
             <FiDownload />
             Resume
           </a>
+
         </div>
 
-        {/* Mobile Menu Button */}
 
-        <button
-          type="button"
-          className="menu-button"
-          onClick={() => setMenuOpen((previous) => !previous)}
-          aria-label={
-            menuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
+        {/* =================================
+            MOBILE ACTIONS
+        ================================= */}
+
+        <div className="mobile-navbar-actions">
+
+          {/* Mobile Theme Toggle */}
+
+          <button
+            type="button"
+            className="mobile-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={
+              darkMode
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+            title={
+              darkMode
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+          >
+            {darkMode ? <FiSun /> : <FiMoon />}
+          </button>
+
+
+          {/* Mobile Menu Button */}
+
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() =>
+              setMenuOpen((previous) => !previous)
+            }
+            aria-label={
+              menuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
+
+        </div>
+
       </div>
     </header>
   );

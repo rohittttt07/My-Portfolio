@@ -13,7 +13,6 @@
   overflow: hidden;
 }
 
-
 /* =================================
    BACKGROUND EFFECT
 ================================= */
@@ -62,7 +61,6 @@
   pointer-events: none;
 }
 
-
 /* =================================
    MAIN LAYOUT
 ================================= */
@@ -81,7 +79,6 @@
   align-items: center;
 }
 
-
 /* =================================
    LEFT INTRO
 ================================= */
@@ -98,7 +95,6 @@
   margin-bottom: 24px;
 }
 
-
 /* =================================
    DESCRIPTION
 ================================= */
@@ -112,7 +108,6 @@
 
   margin-bottom: 18px;
 }
-
 
 /* =================================
    CTA LINK
@@ -160,7 +155,6 @@
   transform: translate(3px, -3px);
 }
 
-
 /* =================================
    STRENGTH GRID
 ================================= */
@@ -172,7 +166,6 @@
 
   gap: 16px;
 }
-
 
 /* =================================
    STRENGTH CARD
@@ -204,7 +197,6 @@
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
-
 
 /* =================================
    CARD GLOW
@@ -242,7 +234,7 @@
 .why-hire-card:hover {
   transform: translateY(-6px);
 
-  border-color: rgba(79, 70, 229, 0.25);
+  border-color: var(--accent-border);
 
   box-shadow:
     0 18px 40px rgba(15, 23, 42, 0.08);
@@ -251,7 +243,6 @@
 .why-hire-card:hover::before {
   opacity: 0.13;
 }
-
 
 /* =================================
    CARD TOP
@@ -269,13 +260,14 @@
   justify-content: space-between;
 }
 
-
 /* =================================
    NUMBER
 ================================= */
 
 .why-hire-number {
-  color: #94a3b8;
+  color: var(--text-muted);
+
+  opacity: 0.8;
 
   font-family: "Space Grotesk", sans-serif;
 
@@ -285,7 +277,6 @@
 
   letter-spacing: 2px;
 }
-
 
 /* =================================
    ICON
@@ -302,9 +293,9 @@
 
   border-radius: 11px;
 
-  background: rgba(79, 70, 229, 0.08);
+  background: var(--accent-soft);
 
-  border: 1px solid rgba(79, 70, 229, 0.14);
+  border: 1px solid var(--accent-border);
 
   color: var(--accent);
 
@@ -331,7 +322,6 @@
 
   transform: scale(1.06);
 }
-
 
 /* =================================
    CARD CONTENT
@@ -365,7 +355,6 @@
   line-height: 1.75;
 }
 
-
 /* =================================
    CARD BOTTOM LINE
 ================================= */
@@ -376,6 +365,7 @@
   z-index: 1;
 
   width: 35px;
+
   height: 2px;
 
   margin-top: 20px;
@@ -400,13 +390,11 @@
   opacity: 1;
 }
 
-
 /* =================================
    TABLET
 ================================= */
 
 @media (max-width: 950px) {
-
   .why-hire-layout {
     grid-template-columns: 1fr;
 
@@ -416,16 +404,13 @@
   .why-hire-intro {
     max-width: 700px;
   }
-
 }
-
 
 /* =================================
    TABLET / SMALL LAPTOP
 ================================= */
 
 @media (max-width: 700px) {
-
   .why-hire-grid {
     grid-template-columns: 1fr 1fr;
 
@@ -437,16 +422,13 @@
 
     padding: 22px;
   }
-
 }
-
 
 /* =================================
    MOBILE
 ================================= */
 
 @media (max-width: 600px) {
-
   .why-hire-section {
     padding-top: 75px;
 
@@ -489,16 +471,13 @@
 
     line-height: 1.7;
   }
-
 }
-
 
 /* =================================
    SMALL MOBILE
 ================================= */
 
 @media (max-width: 400px) {
-
   .why-hire-intro .section-title {
     font-size: 32px;
   }
@@ -510,5 +489,18 @@
   .why-hire-card {
     padding: 20px;
   }
+}
 
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .why-hire-card,
+  .why-hire-icon,
+  .why-hire-link,
+  .why-hire-link svg,
+  .why-hire-line {
+    transition: none;
+  }
 }

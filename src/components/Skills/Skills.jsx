@@ -24,6 +24,8 @@ import {
 
 import { VscVscode } from "react-icons/vsc";
 
+import Reveal from "../Reveal/Reveal";
+
 import "./Skills.css";
 
 function Skills() {
@@ -186,117 +188,123 @@ function Skills() {
 
         {/* Header */}
 
-        <div className="section-header skills-header">
+        <Reveal direction="up">
+          <div className="section-header skills-header">
 
-          <span className="section-label">
-            Technical Skills
-          </span>
-
-          <h2 className="section-title">
-            Technologies I{" "}
-            <span className="gradient-text">
-              work with.
+            <span className="section-label">
+              Technical Skills
             </span>
-          </h2>
 
-          <p className="section-description">
-            A practical technical stack covering frontend,
-            backend, databases, AI automation, and development
-            tools.
-          </p>
+            <h2 className="section-title">
+              Technologies I{" "}
+              <span className="gradient-text">
+                work with.
+              </span>
+            </h2>
 
-        </div>
+            <p className="section-description">
+              A practical technical stack covering frontend,
+              backend, databases, AI automation, and development
+              tools.
+            </p>
+
+          </div>
+        </Reveal>
 
         {/* Skill Categories */}
 
-        <div className="skills-grid">
+        <Reveal direction="up" stagger>
+          <div className="skills-grid">
 
-          {categories.map((category, index) => (
-            <article
-              className="skill-card"
-              key={index}
-            >
-
-              <div className="skill-card-header">
-
-                <div className="skill-category-icon">
-                  {category.icon}
-                </div>
-
-                <span className="skill-category-number">
-                  0{index + 1}
-                </span>
-
-              </div>
-
-              <div className="skill-card-content">
-
-                <h3>
-                  {category.title}
-                </h3>
-
-                <p>
-                  {category.description}
-                </p>
-
-              </div>
-
-              <div className="skill-list">
-
-                {category.skills.map((skill, skillIndex) => (
-                  <div
-                    className="skill-item"
-                    key={skillIndex}
-                  >
-
-                    <span className="skill-icon">
-                      {skill.icon}
-                    </span>
-
-                    <span>
-                      {skill.name}
-                    </span>
-
-                  </div>
-                ))}
-
-              </div>
-
-            </article>
-          ))}
-
-        </div>
-
-        {/* Tools */}
-
-        <div className="tools-wrapper">
-
-          <div className="tools-title">
-            Development Tools
-          </div>
-
-          <div className="tools-list">
-
-            {tools.map((tool, index) => (
-              <div
-                className="tool-item"
+            {categories.map((category, index) => (
+              <article
+                className="skill-card"
                 key={index}
               >
 
-                <span className="tool-icon">
-                  {tool.icon}
-                </span>
+                <div className="skill-card-header">
 
-                <span>
-                  {tool.name}
-                </span>
+                  <div className="skill-category-icon">
+                    {category.icon}
+                  </div>
 
-              </div>
+                  <span className="skill-category-number">
+                    0{index + 1}
+                  </span>
+
+                </div>
+
+                <div className="skill-card-content">
+
+                  <h3>
+                    {category.title}
+                  </h3>
+
+                  <p>
+                    {category.description}
+                  </p>
+
+                </div>
+
+                <div className="skill-list">
+
+                  {category.skills.map((skill, skillIndex) => (
+                    <div
+                      className="skill-item"
+                      key={skillIndex}
+                    >
+
+                      <span className="skill-icon">
+                        {skill.icon}
+                      </span>
+
+                      <span>
+                        {skill.name}
+                      </span>
+
+                    </div>
+                  ))}
+
+                </div>
+
+              </article>
             ))}
 
           </div>
+        </Reveal>
 
-        </div>
+        {/* Tools */}
+
+        <Reveal direction="up" delay={150}>
+          <div className="tools-wrapper">
+
+            <div className="tools-title">
+              Development Tools
+            </div>
+
+            <div className="tools-list">
+
+              {tools.map((tool, index) => (
+                <div
+                  className="tool-item"
+                  key={index}
+                >
+
+                  <span className="tool-icon">
+                    {tool.icon}
+                  </span>
+
+                  <span>
+                    {tool.name}
+                  </span>
+
+                </div>
+              ))}
+
+            </div>
+
+          </div>
+        </Reveal>
 
       </div>
     </section>

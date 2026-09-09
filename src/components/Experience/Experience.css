@@ -4,9 +4,7 @@
 
 .experience-section {
   position: relative;
-
   background: var(--bg-primary);
-
   overflow: hidden;
 }
 
@@ -16,7 +14,6 @@
 
 .experience-header {
   max-width: 760px;
-
   margin-bottom: 65px;
 }
 
@@ -28,9 +25,7 @@
   position: relative;
 
   display: flex;
-
   flex-direction: column;
-
   gap: 28px;
 }
 
@@ -42,9 +37,7 @@
   position: relative;
 
   display: grid;
-
   grid-template-columns: 60px 1fr;
-
   gap: 25px;
 }
 
@@ -56,29 +49,24 @@
   position: relative;
 
   display: flex;
-
   justify-content: center;
 }
 
 .experience-marker-icon {
   position: relative;
-
   z-index: 2;
 
   width: 52px;
   height: 52px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   border-radius: 50%;
 
   background: var(--bg-primary);
-
   border: 2px solid var(--accent);
-
   color: var(--accent);
 
   font-size: 19px;
@@ -87,28 +75,29 @@
     0 0 0 7px var(--bg-primary),
     0 8px 25px rgba(37, 99, 235, 0.12);
 
-  transition: 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .experience-card:hover .experience-marker-icon {
   background: var(--accent);
-
   color: white;
-
   transform: scale(1.05);
 }
 
-/* Timeline line */
+/* =================================
+   TIMELINE LINE
+================================= */
 
 .experience-line {
   position: absolute;
 
   top: 52px;
-
   left: 50%;
 
   width: 1px;
-
   height: calc(100% + 28px);
 
   transform: translateX(-50%);
@@ -133,7 +122,6 @@
   background: var(--bg-card);
 
   border: 1px solid var(--border);
-
   border-radius: 16px;
 
   box-shadow:
@@ -151,7 +139,6 @@
   position: absolute;
 
   left: -7px;
-
   top: 22px;
 
   width: 13px;
@@ -168,7 +155,7 @@
 .experience-card:hover .experience-content {
   transform: translateY(-4px);
 
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: var(--accent-border);
 
   box-shadow:
     0 18px 45px rgba(15, 23, 42, 0.08);
@@ -180,39 +167,31 @@
 
 .experience-top {
   display: flex;
-
   align-items: flex-start;
-
   justify-content: space-between;
 
   gap: 25px;
-
   margin-bottom: 15px;
 }
 
 .experience-type {
   display: inline-flex;
-
   align-items: center;
 
   padding: 5px 9px;
-
   margin-bottom: 10px;
 
   border-radius: 6px;
 
-  background: rgba(37, 99, 235, 0.08);
-
-  border: 1px solid rgba(37, 99, 235, 0.12);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 
   color: var(--accent);
 
   font-size: 10px;
-
   font-weight: 700;
 
   letter-spacing: 1px;
-
   text-transform: uppercase;
 }
 
@@ -224,7 +203,6 @@
   font-family: "Space Grotesk", sans-serif;
 
   font-size: 23px;
-
   line-height: 1.35;
 }
 
@@ -232,19 +210,18 @@
   color: var(--accent);
 
   font-size: 14px;
-
   font-weight: 600;
 }
 
 .experience-index {
-  color: rgba(15, 23, 42, 0.08);
+  color: var(--text-muted);
+
+  opacity: 0.35;
 
   font-family: "Space Grotesk", sans-serif;
 
   font-size: 38px;
-
   font-weight: 700;
-
   line-height: 1;
 }
 
@@ -254,25 +231,19 @@
 
 .experience-meta {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 18px;
 
   padding: 14px 0;
+  margin-bottom: 20px;
 
   border-top: 1px solid var(--border);
-
   border-bottom: 1px solid var(--border);
-
-  margin-bottom: 20px;
 }
 
 .experience-meta span {
   display: inline-flex;
-
   align-items: center;
-
   gap: 7px;
 
   color: var(--text-muted);
@@ -282,7 +253,6 @@
 
 .experience-meta svg {
   color: var(--accent);
-
   font-size: 14px;
 }
 
@@ -298,7 +268,6 @@
   color: var(--text-secondary);
 
   font-size: 14px;
-
   line-height: 1.8;
 }
 
@@ -316,11 +285,9 @@
   color: var(--text-primary);
 
   font-size: 12px;
-
   font-weight: 700;
 
   text-transform: uppercase;
-
   letter-spacing: 1px;
 }
 
@@ -336,7 +303,6 @@
 
 .experience-details li {
   display: flex;
-
   align-items: flex-start;
 
   gap: 9px;
@@ -344,7 +310,6 @@
   color: var(--text-secondary);
 
   font-size: 12px;
-
   line-height: 1.6;
 }
 
@@ -367,9 +332,7 @@
 
 .experience-technologies {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 8px;
 
   margin-bottom: 22px;
@@ -380,25 +343,30 @@
 
   border-radius: 7px;
 
-  background: rgba(15, 23, 42, 0.035);
+  background: var(--bg-secondary);
 
   border: 1px solid var(--border);
 
   color: var(--text-secondary);
 
   font-size: 10px;
-
   font-weight: 600;
 
-  transition: 0.3s ease;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 .experience-tech:hover {
   color: var(--accent);
 
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: var(--accent-border);
 
-  background: rgba(37, 99, 235, 0.05);
+  background: var(--accent-soft);
+
+  transform: translateY(-2px);
 }
 
 /* =================================
@@ -407,9 +375,7 @@
 
 .experience-footer {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
 
   padding-top: 16px;
@@ -419,11 +385,9 @@
   color: var(--text-muted);
 
   font-size: 10px;
-
   font-weight: 600;
 
   letter-spacing: 0.5px;
-
   text-transform: uppercase;
 }
 
@@ -432,7 +396,7 @@
 
   font-size: 16px;
 
-  transition: 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .experience-card:hover .experience-footer svg {
@@ -446,7 +410,6 @@
 @media (max-width: 768px) {
   .experience-section {
     padding-top: 80px;
-
     padding-bottom: 80px;
   }
 
@@ -456,14 +419,12 @@
 
   .experience-card {
     grid-template-columns: 48px 1fr;
-
     gap: 18px;
   }
 
   .experience-marker-icon {
     width: 44px;
     height: 44px;
-
     font-size: 17px;
   }
 
@@ -491,7 +452,6 @@
 @media (max-width: 600px) {
   .experience-section {
     padding-top: 70px;
-
     padding-bottom: 70px;
   }
 
@@ -501,13 +461,11 @@
 
   .experience-card {
     grid-template-columns: 1fr;
-
     gap: 0;
   }
 
   .experience-marker {
     justify-content: flex-start;
-
     margin-bottom: 12px;
   }
 
@@ -525,7 +483,6 @@
 
   .experience-content {
     padding: 21px 18px;
-
     border-radius: 13px;
   }
 
@@ -551,13 +508,11 @@
 
   .experience-meta {
     gap: 12px;
-
     padding: 12px 0;
   }
 
   .experience-description {
     font-size: 13px;
-
     line-height: 1.75;
   }
 
@@ -567,7 +522,6 @@
 
   .experience-tech {
     font-size: 9px;
-
     padding: 6px 8px;
   }
 }
@@ -587,5 +541,18 @@
 
   .experience-index {
     display: none;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-marker-icon,
+  .experience-content,
+  .experience-tech,
+  .experience-footer svg {
+    transition: none;
   }
 }

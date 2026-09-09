@@ -6,6 +6,8 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 
+import Reveal from "../Reveal/Reveal";
+
 import "./WhyHireMe.css";
 
 function WhyHireMe() {
@@ -56,87 +58,91 @@ function WhyHireMe() {
               LEFT CONTENT
           ================================= */}
 
-          <div className="why-hire-intro">
+          <Reveal direction="left">
+            <div className="why-hire-intro">
 
-            <span className="section-label">
-              Why Hire Me
-            </span>
-
-            <h2 className="section-title">
-              A developer who focuses on{" "}
-              <span className="gradient-text">
-                learning and delivering.
+              <span className="section-label">
+                Why Hire Me
               </span>
-            </h2>
 
-            <p className="why-hire-description">
-              As a Computer Science and Engineering student,
-              I bring a combination of academic knowledge,
-              practical project experience, and a strong
-              willingness to learn.
-            </p>
+              <h2 className="section-title">
+                A developer who focuses on{" "}
+                <span className="gradient-text">
+                  learning and delivering.
+                </span>
+              </h2>
 
-            <p className="why-hire-description">
-              I enjoy building applications, solving technical
-              problems, working with different technologies,
-              and turning requirements into practical software
-              solutions.
-            </p>
+              <p className="why-hire-description">
+                As a Computer Science and Engineering student,
+                I bring a combination of academic knowledge,
+                practical project experience, and a strong
+                willingness to learn.
+              </p>
 
-            <a
-              href="#contact"
-              className="why-hire-link"
-            >
-              Let's connect
+              <p className="why-hire-description">
+                I enjoy building applications, solving technical
+                problems, working with different technologies,
+                and turning requirements into practical software
+                solutions.
+              </p>
 
-              <FiArrowUpRight />
-            </a>
+              <a
+                href="#contact"
+                className="why-hire-link"
+              >
+                Let's connect
 
-          </div>
+                <FiArrowUpRight />
+              </a>
+
+            </div>
+          </Reveal>
 
 
           {/* =================================
               STRENGTHS
           ================================= */}
 
-          <div className="why-hire-grid">
+          <Reveal direction="right" stagger>
+            <div className="why-hire-grid">
 
-            {strengths.map((strength) => (
-              <article
-                className="why-hire-card"
-                key={strength.number}
-              >
+              {strengths.map((strength) => (
+                <article
+                  className="why-hire-card"
+                  key={strength.number}
+                >
 
-                <div className="why-hire-card-top">
+                  <div className="why-hire-card-top">
 
-                  <span className="why-hire-number">
-                    {strength.number}
-                  </span>
+                    <span className="why-hire-number">
+                      {strength.number}
+                    </span>
 
-                  <div className="why-hire-icon">
-                    {strength.icon}
+                    <div className="why-hire-icon">
+                      {strength.icon}
+                    </div>
+
                   </div>
 
-                </div>
+                  <div className="why-hire-card-content">
 
-                <div className="why-hire-card-content">
+                    <h3>
+                      {strength.title}
+                    </h3>
 
-                  <h3>
-                    {strength.title}
-                  </h3>
+                    <p>
+                      {strength.description}
+                    </p>
 
-                  <p>
-                    {strength.description}
-                  </p>
+                  </div>
 
-                </div>
+                  <div className="why-hire-line"></div>
 
-                <div className="why-hire-line"></div>
+                </article>
+              ))}
 
-              </article>
-            ))}
-
-          </div>
+            </div>
+          </Reveal>
 
         </div>
 
